@@ -11,3 +11,5 @@ wheels/
 
 .vscode/
  logs/
+logs/dbt.log
+logs/query_log.sql
