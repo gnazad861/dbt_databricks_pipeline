@@ -35,6 +35,27 @@ models:
           precisely is a supporter exercise.
       - name: job_salary
         description: Raw salary text, kept unparsed; the snapshot lesson diffs it across scrapes.
+         - name: salary_min
+        description: Lower bound parsed from the salary text; the single value when no range is given.
+        data_tests:
+          - non_negative
+      - name: salary_max
+        description: Upper bound parsed from the salary text; the single value when no range is given.
+        data_tests:
+          - non_negative
+      - name: salary_avg
+        description: >
+          THE standard salary measure: midpoint of the parsed range (a single value is its
+          own range). Deliberately unit-agnostic — always pair it with salary_period and
+          salary_currency filters; averaging across periods or currencies is mixing units.
+      - name: salary_period
+        description: "Pay period parsed from the salary text: year, hour, month, day, or week."
+      - name: salary_currency
+        description: >
+          Currency of the salary columns. Leading marker when present ('PKR', 'CA$', '₱');
+          a salaried row with no marker is stamped 'USD' — an explicit, documented assumption
+          (the scraper's locations are US-dominant) rather than a null you must remember the
+          meaning of. Null only when the row has no salary at all.
    
   - name: stg_job_skills
     description: >
