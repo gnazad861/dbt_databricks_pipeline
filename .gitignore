@@ -13,3 +13,4 @@ wheels/
  logs/
 logs/dbt.log
 logs/query_log.sql
+dev.session.sql
