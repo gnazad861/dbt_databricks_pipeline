@@ -33,9 +33,10 @@ models:
           Raw relative posted time ('10 hours ago'), kept unparsed — search_date carries the
           course's time axis (~95% of rows are scraped within a day of posting); parsing this
           precisely is a supporter exercise.
+      
       - name: job_salary
         description: Raw salary text, kept unparsed; the snapshot lesson diffs it across scrapes.
-         - name: salary_min
+      - name: salary_min
         description: Lower bound parsed from the salary text; the single value when no range is given.
         data_tests:
           - non_negative
@@ -43,6 +44,7 @@ models:
         description: Upper bound parsed from the salary text; the single value when no range is given.
         data_tests:
           - non_negative
+
       - name: salary_avg
         description: >
           THE standard salary measure: midpoint of the parsed range (a single value is its
