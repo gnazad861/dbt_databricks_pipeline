@@ -10,6 +10,10 @@ models:
           The scraper's posting id. 
       - name: search_term
         description: The role the scraper searched for; exactly three values by construction.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Data Engineer', 'Data Analyst', 'Data Scientist' ]
       - name: search_date
         description: Scrape day. 
       - name: searched_at
@@ -24,8 +28,37 @@ models:
         description: Posting location as scraped.
       - name: source_platform
         description: Posting platform (job_via with the 'via ' scraper artifact stripped, ~6.3k rows).
+      
       - name: job_schedule_type
-        description: As scraped; 12,252 nulls stay null - documented, not imputed. The scraper's schedule_type is a free-text field, so the staging discipline is to keep it as-is.  
+        description: >
+          As scraped; 12,252 nulls stay null - documented, not imputed.
+          The scraper's schedule_type is a free-text field, so the
+          staging discipline is to keep it as-is.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Part-time'
+                  - 'Full-time'
+                  - 'Contractor'
+                  - 'Internship'
+                  - 'Full-time and Contractor'
+                  - 'Full-time, Part-time, and Internship'
+                  - 'Contractor and Internship'
+                  - 'Full-time, Part-time, and Contractor'
+                  - 'Part-time and Contractor'
+                  - 'Full-time, Contractor, and Internship'
+                  - 'Contractor and Part-time'
+                  - 'Part-time and Full-time'
+                  - 'Full-time and Internship'
+                  - 'Part-time and Internship'
+                  - 'Part-time, Contractor, and Internship'
+                  - 'Part-time, Contractor, and Internship'
+                  - 'Full-time and Part-time'
+                  - 'Contractor and Full-time'
+              config:
+                severity: warn
+
       - name: job_work_from_home
         description: True when the posting is flagged remote.
       - name: job_posted_at
