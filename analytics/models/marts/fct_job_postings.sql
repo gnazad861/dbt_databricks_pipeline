@@ -23,6 +23,11 @@ ranked_job_postings AS (
 
     FROM job_postings
 
+{% if is_incremental() %}
+WHERE search_date > (SELECT MAX(search_date) FROM {{ this }} )
+{% endif %}
+
+
 )
 
 SELECT
