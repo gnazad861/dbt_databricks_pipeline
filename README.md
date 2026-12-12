@@ -40,6 +40,7 @@ And the dbt features doing the work:
 |**SCD2 snapshots** |`check`strategy on 13 content columns; searched_at dates the versions |
 |**Incremental**| merge on`job_id;` `is-incremental() +`a search_date high-water filter |
 |**Environments**|`dev` catalog from the local profile, `prod` catalog only from the scheduled job |
+
 `dbt` builds and compiles SQL, materializes models, and fails the run if any test fails — same command locally and in the scheduled job.
 
 # 🚀 Production
